@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="8" fill="#111111"/>
+  <g transform="translate(2 5)">
+    <path
+      d="M3.5 16 L11 16 L11 6 L19 6 L19 16 L26 16 L26 6 L34 6 L34 16 L41 16 L41 6 L49 6 L49 16 L56.5 16 L50 53 L10 53 Z"
+      fill="#F4E13B"
+      stroke="#111111"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"/>
+    <text
+      x="30" y="42"
+      text-anchor="middle"
+      font-family="Georgia, serif"
+      font-size="22"
+      font-weight="800"
+      fill="#111111"
+      letter-spacing="-0.5">HG</text>
+  </g>
+</svg>

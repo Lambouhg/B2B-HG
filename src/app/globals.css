@@ -1,26 +1,253 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-serif);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brass: var(--brass);
+  --color-forest: var(--forest);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Hoang Gia premium palette
+ * - Background: cream/ivory
+ * - Primary (CTA, links): warm taupe
+ * - Secondary surface: subtle warm grey
+ * - Accent: brass (used sparingly for headlines, dividers)
+ * - Forest: deep green, used for muted highlight chips
+ * - Text: charcoal
+ */
+:root {
+  --background: oklch(0.965 0.012 80);
+  --foreground: oklch(0.22 0.012 70);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 70);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 70);
+
+  /* Brand: canary yellow + ink. Primary buttons + hairlines + accents. */
+  --primary: #f4e13b;
+  --primary-foreground: #111111;
+
+  --secondary: oklch(0.93 0.012 80);
+  --secondary-foreground: oklch(0.28 0.018 70);
+
+  --muted: oklch(0.93 0.012 80);
+  --muted-foreground: oklch(0.45 0.01 75);
+
+  --accent: #f4e13b;
+  --accent-foreground: #111111;
+
+  --brass: #f4e13b;
+  --forest: oklch(0.32 0.05 145);
+
+  --destructive: oklch(0.55 0.22 27);
+  --border: oklch(0.86 0.012 80);
+  --input: oklch(0.86 0.012 80);
+  --ring: #e0cc1f;
+
+  --chart-1: oklch(0.7 0.09 75);
+  --chart-2: oklch(0.54 0.05 75);
+  --chart-3: oklch(0.32 0.05 145);
+  --chart-4: oklch(0.45 0.04 80);
+  --chart-5: oklch(0.78 0.04 80);
+
+  --radius: 0.5rem;
+
+  --sidebar: oklch(0.98 0.008 80);
+  --sidebar-foreground: oklch(0.22 0.012 70);
+  --sidebar-primary: #f4e13b;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: oklch(0.93 0.012 80);
+  --sidebar-accent-foreground: oklch(0.22 0.012 70);
+  --sidebar-border: oklch(0.86 0.012 80);
+  --sidebar-ring: #e0cc1f;
+}
+
+.dark {
+  --background: oklch(0.18 0.01 70);
+  --foreground: oklch(0.95 0.008 80);
+
+  --card: oklch(0.22 0.012 70);
+  --card-foreground: oklch(0.95 0.008 80);
+  --popover: oklch(0.22 0.012 70);
+  --popover-foreground: oklch(0.95 0.008 80);
+
+  --primary: #f4e13b;
+  --primary-foreground: #111111;
+
+  --secondary: oklch(0.28 0.012 70);
+  --secondary-foreground: oklch(0.95 0.008 80);
+
+  --muted: oklch(0.28 0.012 70);
+  --muted-foreground: oklch(0.7 0.01 75);
+
+  --accent: #f4e13b;
+  --accent-foreground: #111111;
+
+  --brass: #f4e13b;
+  --forest: oklch(0.45 0.06 145);
+
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #e0cc1f;
+
+  --sidebar: oklch(0.22 0.012 70);
+  --sidebar-foreground: oklch(0.95 0.008 80);
+  --sidebar-primary: #f4e13b;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: oklch(0.28 0.012 70);
+  --sidebar-accent-foreground: oklch(0.95 0.008 80);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: #e0cc1f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif tracking-tight;
+    font-feature-settings: "lnum", "ss01";
+  }
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-[1.05];
+  }
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-[1.1];
+  }
+  h3 {
+    @apply text-2xl md:text-3xl leading-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10 lg:px-14;
+  }
+  .eyebrow {
+    @apply text-xs md:text-sm uppercase tracking-[0.22em] text-foreground/75 font-semibold;
+  }
+  /* Section-label accent line. 4px×64px in brand yellow — confident
+     "stamp" weight that pairs with both hero h1 and body h2 sections. */
+  .hairline {
+    @apply h-1 w-16 bg-[color:var(--brass)];
+  }
+  /* Optional opt-in: vertical 4px yellow strip, sits beside eyebrow text.
+     Use inline within an <p className="eyebrow">…</p> for a Land Rover /
+     section-opener feel: <span class="accent-bar" />Start a project */
+  .accent-bar {
+    @apply inline-block h-5 w-1 bg-[color:var(--brass)] align-middle mr-3;
+  }
+  .fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /*
+   * Brand loader: yellow fill rises from bottom of HG shield, drains
+   * back down. Translates the underlying SVG <rect> via CSS transform.
+   * transform-box: fill-box anchors the transform origin to the rect itself.
+   */
+  .brand-fill-rise {
+    transform-box: fill-box;
+    animation: brandFillRise 1.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+  @keyframes brandFillRise {
+    0% {
+      transform: translateY(100%);
+    }
+    50% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .brand-dot {
+    animation: brandDot 1.4s ease-in-out infinite;
+  }
+  .brand-dot:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .brand-dot:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes brandDot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.25;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
 }
