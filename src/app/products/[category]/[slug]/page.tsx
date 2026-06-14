@@ -13,6 +13,8 @@ import { AddToInquiry } from "@/components/products/add-to-inquiry";
 import { ProductCard } from "@/components/products/product-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Separator } from "@/components/ui/separator";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, productSchema } from "@/lib/seo/schema";
 
 type Params = { category: string; slug: string };
 
@@ -28,9 +30,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProductBySlug(slug);
   if (!p) return {};
+  const materials = p.materials.slice(0, 2).join(" + ");
+  const title = `${p.name} · ${materials} · OEM Outdoor · Hoang Gia`;
+  const description = `${p.blurb} ${p.style} outdoor. MOQ ${p.moq} units, ${p.leadTimeWeeks}-week lead time. OEM and ODM ready.`;
+  const url = `/products/${p.category}/${p.slug}`;
   return {
-    title: p.name,
-    description: p.blurb,
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url,
+      images: [p.cover],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [p.cover],
+    },
   };
 }
 
@@ -48,6 +68,21 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <JsonLd data={productSchema(product)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Collections", url: "/products" },
+          ...(cat
+            ? [{ name: cat.name, url: `/products/${cat.slug}` }]
+            : []),
+          {
+            name: product.name,
+            url: `/products/${product.category}/${product.slug}`,
+          },
+        ])}
+      />
+
       <section className="bg-background">
         <div className="container-page pt-10 md:pt-14">
           <nav

@@ -1,4 +1,4 @@
-import { Leaf, ShieldCheck, Ship, Wrench } from "lucide-react";
+import { Gauge, Leaf, ShieldCheck, Ship, Wrench } from "lucide-react";
 
 const pillars = [
   {
@@ -17,6 +17,11 @@ const pillars = [
     body: "In-house design, engineering and tooling teams. ODM-ready or co-developed with your studio.",
   },
   {
+    icon: Gauge,
+    title: "Value engineering",
+    body: "Material substitutions, tooling optimizations, and packaging redesigns that hold quality while hitting your target retail price.",
+  },
+  {
     icon: Ship,
     title: "Global logistics",
     body: "60–80 containers per month, with documented experience shipping to forty countries.",
@@ -33,7 +38,7 @@ export function WhyUs() {
           <h2 className="mt-6">A partner, not a supplier.</h2>
         </div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {pillars.map((p) => (
             <div key={p.title} className="border-t border-border/70 pt-6">
               <p.icon className="size-5 text-[color:var(--brass)]" />

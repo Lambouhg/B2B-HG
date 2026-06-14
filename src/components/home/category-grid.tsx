@@ -11,12 +11,13 @@ export function CategoryGrid() {
           <div className="max-w-xl">
             <p className="eyebrow">Collections</p>
             <div className="hairline mt-3" />
-            <h2 className="mt-6">Designed for outdoor living.</h2>
+            <h2 className="mt-6">Designed for the outdoors.</h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-right">
-            Five core families, each engineered for durability in coastal,
-            tropical, and high-UV environments — and ready for white-label or
-            full custom development.
+            Five outdoor families engineered for coastal, tropical, and
+            high-UV environments — ready for white-label or full custom
+            development. Indoor extensions of the same programs are available
+            on request.
           </p>
         </div>
 

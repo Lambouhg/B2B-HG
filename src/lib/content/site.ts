@@ -1,12 +1,15 @@
 export const site = {
   /** Brand / marketing name shown in header, hero, metadata. */
   name: "Hoang Gia Furniture",
+  /** English company name — used in formal English contexts (About
+   *  story opening, press releases, English legal text). */
+  englishName: "Hoang Gia Co., Ltd.",
   /** Full legal Vietnamese entity name. Used in footer copyright and
    *  any document requiring the registered company name. */
   legalName: "Công Ty TNHH SX-TM Hoàng Gia",
-  tagline: "Crafted Outdoor Living, Manufactured in Vietnam",
+  tagline: "Outdoor Furniture, Crafted in Vietnam",
   description:
-    "Premium outdoor furniture manufacturer and OEM/ODM partner for global brands. 17+ years of expertise, FSC and BSCI certified.",
+    "Outdoor furniture manufacturer and OEM/ODM partner for global brands. Aluminum, steel, and stainless steel combined with wood, poly-wood, performance fabric, and PE wicker — for outdoor primarily, with indoor extensions on request. 17+ years, FSC and BSCI certified.",
   email: "sales@hoanggia.de",
   phones: ["+84 906 660 059", "+84 973 224 895"],
   address: {

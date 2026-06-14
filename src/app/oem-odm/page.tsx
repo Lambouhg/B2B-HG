@@ -16,9 +16,19 @@ import { BrandPill } from "@/components/brand/brand-pill";
 import { StatsBand } from "@/components/brand/stats-band";
 
 export const metadata: Metadata = {
-  title: "OEM & ODM",
+  title: {
+    absolute:
+      "OEM ODM Outdoor Furniture Manufacturing · Vietnam · Hoang Gia",
+  },
   description:
-    "End-to-end OEM and ODM outdoor furniture manufacturing. From brief to container — in-house design, engineering, sampling, tooling, production, and global logistics.",
+    "End-to-end OEM and ODM outdoor furniture manufacturing from Vietnam. Brief to container — in-house design, engineering, sampling, tooling, production, QC, and global logistics.",
+  alternates: { canonical: "/oem-odm" },
+  openGraph: {
+    title: "OEM ODM Outdoor Furniture Manufacturing · Vietnam · Hoang Gia",
+    description:
+      "From brief to container — in-house design, engineering, tooling, QC, and global logistics. 17+ years.",
+    url: "/oem-odm",
+  },
 };
 
 type Step = {
@@ -82,22 +92,36 @@ const materialLibrary = [
       "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1200&q=80",
   },
   {
+    name: "Steel & stainless steel",
+    detail:
+      "Galvanized and bead-blasted finishes for outdoor structural frames and indoor framework",
+    image:
+      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
     name: "FSC teak & hardwoods",
     detail: "Chain-of-custody, certified plantations",
     image:
       "https://images.unsplash.com/photo-1565623833408-d77e39b88af6?auto=format&fit=crop&w=1200&q=80",
   },
   {
-    name: "Synthetic wicker & rope",
-    detail: "Olefin, HDPE, polyester — UV stable",
+    name: "PE wicker & rope",
+    detail: "Olefin, HDPE, polyester weave families — UV stable",
     image:
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
   },
   {
-    name: "Polywood & ceramic tops",
+    name: "Poly-wood & ceramic tops",
     detail: "Recycled HDPE planks, large-format porcelain",
     image:
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Performance fabric & cushions",
+    detail:
+      "Sunbrella, marine-grade polyester, custom embroidery for branded retail",
+    image:
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
@@ -130,8 +154,9 @@ export default function OemPage() {
               manufactured end-to-end.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-background/85">
-              We co-develop outdoor collections with brands, distributors, and
-              design studios — owning the path from brief to container-on-vessel.
+              We co-develop outdoor collections — and indoor extensions of
+              the same programs — with brands, distributors, and design
+              studios. We own the path from brief to container-on-vessel.
             </p>
           </div>
         </div>
@@ -185,7 +210,7 @@ export default function OemPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {materialLibrary.map((m) => (
               <div
                 key={m.name}

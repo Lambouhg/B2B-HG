@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { nav, site } from "@/lib/content/site";
 import { certifications } from "@/lib/content/certifications";
+import { CertLogo } from "@/components/brand/cert-logo";
 import { BRAND } from "@/lib/brand";
 
 /**
@@ -35,13 +36,10 @@ export function SiteFooter() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--brass)]">
                 Certified by
               </p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
                 {certifications.map((c) => (
-                  <li
-                    key={c.code}
-                    className="font-serif text-base text-white/90"
-                  >
-                    {c.code}
+                  <li key={c.code}>
+                    <CertLogo code={c.code} size={62} compact />
                   </li>
                 ))}
               </ul>

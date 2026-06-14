@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { projects, getProjectBySlug } from "@/lib/content/projects";
 import { ButtonLink } from "@/components/ui/button-link";
 import { BrandPill } from "@/components/brand/brand-pill";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, projectSchema } from "@/lib/seo/schema";
 
 type Params = { slug: string };
 
@@ -21,9 +23,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProjectBySlug(slug);
   if (!p) return {};
+  const title = `${p.title} · ${p.region} ${p.type} ${p.year} · Hoang Gia`;
+  const description = p.summary;
+  const url = `/projects/${p.slug}`;
   return {
-    title: p.title,
-    description: p.summary,
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url,
+      images: [p.cover],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [p.cover],
+    },
   };
 }
 
@@ -42,6 +61,15 @@ export default async function ProjectDetailPage({
 
   return (
     <>
+      <JsonLd data={projectSchema(project)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Projects", url: "/projects" },
+          { name: project.title, url: `/projects/${project.slug}` },
+        ])}
+      />
+
       <section className="relative isolate overflow-hidden bg-secondary/40">
         <div className="absolute inset-0 -z-10">
           <Image

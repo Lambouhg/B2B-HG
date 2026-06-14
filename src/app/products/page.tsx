@@ -5,9 +5,18 @@ import { ProductsExplorer } from "@/components/products/products-explorer";
 import { BrandPill } from "@/components/brand/brand-pill";
 
 export const metadata: Metadata = {
-  title: "Outdoor Furniture Collections",
+  title: {
+    absolute: "Outdoor Furniture Catalog · OEM ODM · Hoang Gia Vietnam",
+  },
   description:
-    "Browse the full Hoang Gia outdoor furniture catalog — modular sofas, dining sets, loungers, and tables. Filter by material, style, and use case.",
+    "Full Hoang Gia outdoor furniture catalog — modular sofas, dining sets, sun loungers, tables, daybeds. Aluminum, steel, wood, PE wicker. OEM and ODM ready.",
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "Outdoor Furniture Catalog · OEM ODM · Hoang Gia Vietnam",
+    description:
+      "5 collections, modular sofas to sun loungers. Aluminum, steel, wood, PE wicker. OEM/ODM ready.",
+    url: "/products",
+  },
 };
 
 export default function ProductsPage() {

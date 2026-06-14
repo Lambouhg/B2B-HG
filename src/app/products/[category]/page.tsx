@@ -7,6 +7,8 @@ import { categories } from "@/lib/content/categories";
 import { getProductsByCategory } from "@/lib/content/products-data";
 import { ProductsExplorer } from "@/components/products/products-explorer";
 import { BrandPill } from "@/components/brand/brand-pill";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 
 type Params = { category: string };
 
@@ -22,9 +24,14 @@ export async function generateMetadata({
   const { category } = await params;
   const cat = categories.find((c) => c.slug === category);
   if (!cat) return {};
+  const title = `Outdoor ${cat.name} · OEM Wholesale · Hoang Gia Vietnam`;
+  const description = `${cat.blurb} OEM and ODM ready. Aluminum, steel, wood, and PE wicker options. Engineered for coastal, tropical, and high-UV environments.`;
+  const url = `/products/${cat.slug}`;
   return {
-    title: cat.name,
-    description: cat.blurb,
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url },
   };
 }
 
@@ -41,6 +48,14 @@ export default async function CategoryPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Collections", url: "/products" },
+          { name: cat.name, url: `/products/${cat.slug}` },
+        ])}
+      />
+
       <section className="relative isolate overflow-hidden bg-secondary/40">
         <div className="absolute inset-0 -z-10">
           <Image

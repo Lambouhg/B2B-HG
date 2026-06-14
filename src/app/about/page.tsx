@@ -6,12 +6,24 @@ import { site } from "@/lib/content/site";
 import { certifications } from "@/lib/content/certifications";
 import { BrandPill } from "@/components/brand/brand-pill";
 import { StatsBand } from "@/components/brand/stats-band";
+import { CertLogo } from "@/components/brand/cert-logo";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: {
+    absolute:
+      "About Hoang Gia Co., Ltd. · 17 Years Outdoor Furniture Vietnam",
+  },
   description:
-    "Seventeen years of craft, an 18,000 m² facility in Gia Lai, and a team that ships 60–80 containers a month.",
+    "Hoang Gia Co., Ltd. — 17 years manufacturing outdoor furniture from an 18,000 m² facility in Gia Lai, Vietnam. Aluminum, steel, wood, wicker. FSC and BSCI certified.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title:
+      "About Hoang Gia Co., Ltd. · 17 Years Outdoor Furniture Vietnam",
+    description:
+      "Outdoor furniture manufacturer with 17 years of craft. OEM/ODM partner. FSC, BSCI, ISO 9001, TÜV certified.",
+    url: "/about",
+  },
 };
 
 const timeline = [
@@ -110,22 +122,28 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6 text-base leading-relaxed text-foreground/85 md:col-span-7">
             <p>
-              Hoang Gia began in 2008 as a family workshop in Gia Lai — a
-              region whose carpentry tradition reaches back generations. Today
-              we operate an 18,000 m² facility producing modern outdoor
-              collections in aluminum, wicker, polywood, and FSC-certified
-              hardwoods.
+              <span className="font-semibold text-foreground">
+                {site.englishName}
+              </span>{" "}
+              specializes in outdoor furniture manufacturing — aluminum, steel,
+              and stainless steel combined with wood, poly-wood, performance
+              fabric, and PE wicker. From an 18,000 m² facility in Gia Lai, we
+              build for the coastal, tropical, and high-UV environments where
+              lesser furniture fails.
             </p>
             <p>
-              We build for brands and projects that cannot accept a return
-              shipment — resorts, restaurants, distributors, and design houses
-              that need outdoor furniture to look new after three seasons of
-              sun, salt, and rain. Everything we ship is documented to a
-              checklist that has been refined for nearly two decades.
+              We comprehensively meet customer needs across both OEM and ODM
+              ranges — for outdoor primarily, and indoor extensions of the
+              same programs on request. Brands, hotels, and distributors come
+              to us with anything from a moodboard to an engineered drawing
+              pack; we take it from brief to container-on-vessel against a
+              checklist refined over nearly two decades.
             </p>
             <p>
-              The work is unglamorous and we like it that way: precise tolerances,
-              honest finishes, predictable lead times.
+              Material research and trending design sit at the core of our
+              work. The goal: deliver modern, economical living to your end
+              customers — without compromising the quality that keeps furniture
+              looking new after three seasons of sun, salt, and rain.
             </p>
           </div>
         </div>
@@ -261,16 +279,11 @@ export default function AboutPage() {
                     className="p-6 text-white md:p-8"
                     style={{ backgroundColor: BRAND.ink }}
                   >
-                    <p
-                      className="font-serif text-3xl font-bold"
-                      style={{ color: BRAND.yellow }}
-                    >
-                      {c.code}
-                    </p>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+                    <CertLogo code={c.code} size={110} />
+                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
                       {c.name}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-white/80">
+                    <p className="mt-3 text-sm leading-relaxed text-white/80">
                       {c.description}
                     </p>
                   </li>

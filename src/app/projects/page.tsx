@@ -5,9 +5,19 @@ import { ProjectsExplorer } from "@/components/projects/projects-explorer";
 import { BrandPill } from "@/components/brand/brand-pill";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: {
+    absolute:
+      "Outdoor Furniture Projects · Resort Cases · Hoang Gia Vietnam",
+  },
   description:
-    "Selected outdoor furniture projects we have shipped — hospitality, residential, restaurant, and distributor programs across Europe, North America, the Middle East, and Asia Pacific.",
+    "Selected outdoor furniture projects — hospitality, residential, restaurant, and distributor programs across Europe, North America, the Middle East, and Asia Pacific.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Outdoor Furniture Projects · Resort Cases · Hoang Gia Vietnam",
+    description:
+      "Hospitality, residential, restaurant, and distributor programs shipped across 40+ countries.",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

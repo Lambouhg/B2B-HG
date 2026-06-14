@@ -2,13 +2,23 @@ import type { Metadata } from "next";
 import { Clock, ShieldCheck, Users } from "lucide-react";
 import { QuoteForm } from "@/components/quote/quote-form";
 import { BrandPill } from "@/components/brand/brand-pill";
+import { CertLogo } from "@/components/brand/cert-logo";
 import { certifications } from "@/lib/content/certifications";
 import { site } from "@/lib/content/site";
 
 export const metadata: Metadata = {
-  title: "Request a Quote",
+  title: {
+    absolute: "Request a Quote · Outdoor Furniture OEM · Hoang Gia",
+  },
   description:
-    "Send your outdoor furniture brief — distributor, hospitality, or OEM. A sales engineer responds within one business day.",
+    "Send your outdoor furniture brief — distributor, hospitality, OEM, or large project. A sales engineer at Hoang Gia responds within one business day.",
+  alternates: { canonical: "/request-quote" },
+  openGraph: {
+    title: "Request a Quote · Outdoor Furniture OEM · Hoang Gia",
+    description:
+      "Distributor, hospitality, or OEM brief. Response within one business day.",
+    url: "/request-quote",
+  },
 };
 
 export default function RequestQuotePage() {
@@ -56,13 +66,10 @@ export default function RequestQuotePage() {
                 <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70">
                   Independently certified
                 </p>
-                <ul className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <ul className="mt-4 grid grid-cols-2 gap-3">
                   {certifications.map((c) => (
-                    <li
-                      key={c.code}
-                      className="font-serif text-base text-foreground/85"
-                    >
-                      {c.code}
+                    <li key={c.code} className="flex justify-center">
+                      <CertLogo code={c.code} size={90} />
                     </li>
                   ))}
                 </ul>

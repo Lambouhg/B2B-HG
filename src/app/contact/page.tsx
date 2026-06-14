@@ -10,11 +10,22 @@ import {
 } from "lucide-react";
 import { site } from "@/lib/content/site";
 import { ContactForm } from "@/components/contact/contact-form";
+import { JsonLd } from "@/components/seo/json-ld";
+import { localBusinessSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: {
+    absolute: "Contact Hoang Gia · Outdoor Furniture OEM Vietnam",
+  },
   description:
-    "Talk to our sales engineers about your outdoor furniture project. Office in Gia Lai, Vietnam — responses within one business day.",
+    "Contact Hoang Gia Co., Ltd. — outdoor furniture manufacturer in Gia Lai, Vietnam. Sales engineers respond within one business day. WhatsApp, Zalo, email.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Hoang Gia · Outdoor Furniture OEM Vietnam",
+    description:
+      "Talk to our sales engineers. Office in Gia Lai, Vietnam. Responses within one business day.",
+    url: "/contact",
+  },
 };
 
 const salesContacts = [
@@ -40,6 +51,8 @@ const salesContacts = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={localBusinessSchema()} />
+
       {/* Hero */}
       <section className="border-b border-border/60 bg-background">
         <div className="container-page grid gap-10 py-20 md:grid-cols-12 md:py-28">

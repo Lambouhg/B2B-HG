@@ -20,16 +20,18 @@ export function Hero() {
 
       <div className="container-page relative flex min-h-[78vh] flex-col justify-end py-24 md:min-h-[88vh] md:py-32 lg:py-40">
         <div className="max-w-2xl text-background fade-up">
-          <BrandPill>Outdoor Furniture · Manufactured in Vietnam</BrandPill>
+          <BrandPill>Outdoor Furniture · OEM &amp; ODM · Vietnam</BrandPill>
           <h1 className="mt-6 font-serif text-background">
-            Crafted outdoor living,
+            Outdoor furniture,
             <br />
-            built for global brands.
+            crafted in Vietnam.
           </h1>
           <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-background/85">
-            Seventeen years of OEM and ODM partnership with hospitality groups,
-            distributors, and design houses across forty countries. Designed and
-            engineered at our 18,000 m² facility in Gia Lai, Vietnam.
+            Aluminum, steel, and stainless steel combined with wood, poly-wood,
+            performance fabric, and PE wicker. Seventeen years of OEM and ODM
+            partnership for hospitality groups, distributors, and design houses
+            across forty countries — outdoor at our core, indoor extensions on
+            request.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
